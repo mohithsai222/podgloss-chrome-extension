@@ -1,0 +1,348 @@
+/* Antigravity Edit - YouTube Side-by-Side Terminology Panel */
+
+#ag-edit-panel {
+  font-family: "Inter", "Roboto", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: linear-gradient(165deg, #0f172a 0%, #111827 55%, #0b1120 100%);
+  color: #f8fafc;
+  border: 1px solid rgba(99, 102, 241, 0.35);
+  border-radius: 14px;
+  box-shadow: 0 14px 40px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.04) inset;
+  width: 100%;
+  max-height: 540px;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  margin-bottom: 16px;
+  z-index: 9999;
+  box-sizing: border-box;
+}
+
+#ag-edit-panel.ag-floating {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  width: 370px;
+  max-height: calc(100vh - 96px);
+  margin-bottom: 0;
+  z-index: 2147483640;
+}
+
+#ag-edit-panel.ag-hidden {
+  display: none !important;
+}
+
+/* Header */
+.ag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px;
+  background: rgba(30, 41, 59, 0.85);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+  gap: 8px;
+}
+
+.ag-brand {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+}
+
+.ag-logo-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #64748b;
+  flex-shrink: 0;
+  transition: background 0.25s, box-shadow 0.25s;
+}
+
+.ag-logo-dot.ag-listening {
+  background: #22c55e;
+  box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.7);
+  animation: ag-pulse 1.8s infinite;
+}
+
+@keyframes ag-pulse {
+  0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.65); }
+  70% { box-shadow: 0 0 0 7px rgba(34, 197, 94, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0); }
+}
+
+.ag-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: #f1f5f9;
+  white-space: nowrap;
+}
+
+.ag-status-pill {
+  font-size: 10.5px;
+  font-weight: 600;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: rgba(56, 189, 248, 0.14);
+  color: #7dd3fc;
+  white-space: nowrap;
+}
+
+.ag-status-pill.ag-paused {
+  background: rgba(148, 163, 184, 0.15);
+  color: #94a3b8;
+}
+
+.ag-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.ag-icon-btn {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #cbd5e1;
+  border-radius: 7px;
+  padding: 4px 8px;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, color 0.15s;
+}
+
+.ag-icon-btn:hover {
+  background: rgba(99, 102, 241, 0.25);
+  color: #ffffff;
+}
+
+.ag-icon-btn.ag-active {
+  background: rgba(34, 197, 94, 0.2);
+  border-color: rgba(34, 197, 94, 0.45);
+  color: #86efac;
+}
+
+/* Live Caption Ticker */
+.ag-ticker {
+  padding: 7px 14px;
+  background: rgba(15, 23, 42, 0.9);
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  font-size: 11.5px;
+  line-height: 1.35;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 30px;
+}
+
+.ag-ticker-label {
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: #818cf8;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.ag-ticker-text {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  flex: 1;
+}
+
+/* Quick Lookup Bar */
+.ag-search-row {
+  padding: 8px 14px;
+  display: flex;
+  gap: 6px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.1);
+  background: rgba(15, 23, 42, 0.6);
+}
+
+.ag-search-input {
+  flex: 1;
+  background: rgba(30, 41, 59, 0.9);
+  border: 1px solid rgba(148, 163, 184, 0.22);
+  border-radius: 8px;
+  padding: 6px 10px;
+  color: #f8fafc;
+  font-size: 12px;
+  outline: none;
+}
+
+.ag-search-input:focus {
+  border-color: #818cf8;
+}
+
+/* Feed */
+.ag-feed {
+  padding: 10px 12px;
+  overflow-y: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-height: 180px;
+}
+
+.ag-feed::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ag-feed::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.25);
+  border-radius: 3px;
+}
+
+.ag-empty {
+  text-align: center;
+  padding: 28px 14px;
+  color: #94a3b8;
+  font-size: 12.5px;
+  line-height: 1.5;
+}
+
+.ag-empty strong {
+  color: #e2e8f0;
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+
+/* Word Card */
+.ag-card {
+  background: rgba(30, 41, 59, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.16);
+  border-left: 3px solid #6366f1;
+  border-radius: 10px;
+  padding: 10px 12px;
+  animation: ag-slide-in 0.25s ease-out;
+}
+
+@keyframes ag-slide-in {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.ag-card-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px;
+  margin-bottom: 5px;
+}
+
+.ag-word-group {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.ag-word {
+  font-size: 14.5px;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: capitalize;
+}
+
+.ag-pos {
+  font-size: 11px;
+  color: #a5b4fc;
+  font-style: italic;
+}
+
+.ag-cat {
+  font-size: 10px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(99, 102, 241, 0.2);
+  color: #c7d2fe;
+}
+
+.ag-card-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+.ag-time-btn {
+  background: rgba(56, 189, 248, 0.14);
+  border: none;
+  color: #7dd3fc;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 10.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.ag-time-btn:hover {
+  background: rgba(56, 189, 248, 0.28);
+}
+
+.ag-save-btn {
+  background: transparent;
+  border: 1px solid rgba(148, 163, 184, 0.25);
+  color: #cbd5e1;
+  border-radius: 5px;
+  padding: 2px 6px;
+  font-size: 10.5px;
+  cursor: pointer;
+}
+
+.ag-save-btn.ag-saved {
+  background: rgba(250, 204, 21, 0.18);
+  border-color: rgba(250, 204, 21, 0.5);
+  color: #fde047;
+}
+
+.ag-meaning {
+  font-size: 12.5px;
+  line-height: 1.45;
+  color: #e2e8f0;
+  margin: 0 0 5px 0;
+}
+
+.ag-example {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: #94a3b8;
+  font-style: italic;
+  margin: 0;
+}
+
+/* Floating Reopen Pill */
+#ag-edit-fab {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 2147483640;
+  background: linear-gradient(135deg, #4f46e5, #0ea5e9);
+  color: #ffffff;
+  border: none;
+  border-radius: 999px;
+  padding: 9px 15px;
+  font-family: "Inter", "Roboto", sans-serif;
+  font-size: 12.5px;
+  font-weight: 700;
+  box-shadow: 0 8px 24px rgba(79, 70, 229, 0.45);
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  gap: 7px;
+}
+
+#ag-edit-fab.ag-visible {
+  display: flex;
+}
