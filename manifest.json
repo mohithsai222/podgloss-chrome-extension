@@ -1,0 +1,56 @@
+{
+  "manifest_version": 3,
+  "name": "Antigravity Edit",
+  "version": "1.0.3",
+  "description": "Live YouTube & podcast terminology companion. Listens to spoken captions and displays tough word meanings right beside the video.",
+  "permissions": [
+    "storage",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "https://www.youtube.com/*",
+    "https://api.dictionaryapi.dev/*"
+  ],
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Antigravity Edit",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.youtube.com/*"
+      ],
+      "js": [
+        "content/content.js"
+      ],
+      "css": [
+        "content/overlay.css"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "data/dictionary.json",
+        "content/page-bridge.js"
+      ],
+      "matches": [
+        "https://www.youtube.com/*"
+      ]
+    }
+  ]
+}
