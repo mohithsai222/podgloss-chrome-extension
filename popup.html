@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Antigravity Edit</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="brand">
+        <div class="logo">A</div>
+        <div>
+          <h1>Antigravity Edit</h1>
+          <p class="subtitle">Podcast Terminology Companion</p>
+        </div>
+      </div>
+      <label class="switch" title="Enable/Disable live listening">
+        <input type="checkbox" id="enableToggle" checked />
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <div class="stats">
+      <div class="stat-box">
+        <span class="stat-num" id="dictCount">0</span>
+        <span class="stat-label">Dictionary</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="sessionCount">0</span>
+        <span class="stat-label">Detected</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-num" id="savedCount">0</span>
+        <span class="stat-label">Saved</span>
+      </div>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-tab="dictionary">Dictionary</button>
+      <button class="tab" data-tab="saved">Saved</button>
+      <button class="tab" data-tab="add">+ Add Term</button>
+    </div>
+
+    <!-- Dictionary Tab -->
+    <section class="tab-panel active" id="tab-dictionary">
+      <div class="filter-row">
+        <input type="text" id="searchInput" placeholder="Search terminology..." />
+        <select id="categoryFilter">
+          <option value="all">All</option>
+        </select>
+      </div>
+      <div class="list" id="dictionaryList"></div>
+    </section>
+
+    <!-- Saved Tab -->
+    <section class="tab-panel" id="tab-saved">
+      <div class="saved-actions">
+        <span class="hint">Words you pinned while watching</span>
+        <button id="exportBtn" class="btn-secondary">Export JSON</button>
+      </div>
+      <div class="list" id="savedList"></div>
+    </section>
+
+    <!-- Add Term Tab -->
+    <section class="tab-panel" id="tab-add">
+      <form id="addTermForm" class="form">
+        <label>
+          Term / Phrase *
+          <input type="text" id="newTerm" placeholder="e.g., epistemic humility" required />
+        </label>
+        <div class="form-row">
+          <label>
+            Part of Speech
+            <input type="text" id="newPos" placeholder="noun / adj. / verb" />
+          </label>
+          <label>
+            Category
+            <input type="text" id="newCat" placeholder="Philosophy / AI & Tech" />
+          </label>
+        </div>
+        <label>
+          Meaning *
+          <textarea id="newMeaning" rows="3" placeholder="Clear, concise definition..." required></textarea>
+        </label>
+        <label>
+          Example Sentence
+          <input type="text" id="newExample" placeholder="Optional example..." />
+        </label>
+        <button type="submit" class="btn-primary">Save to Project Dictionary</button>
+        <div id="addFeedback" class="feedback"></div>
+      </form>
+    </section>
+  </div>
+  <script src="popup.js"></script>
+</body>
+</html>
